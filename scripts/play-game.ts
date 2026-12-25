@@ -34,30 +34,28 @@ function positiveInt(value: string | undefined, flag: string): number | undefine
 	return Number(value);
 }
 
-let parsed: ReturnType<typeof parse>;
 function parse() {
-	return parseArgs({
-		args: process.argv.slice(2),
-		strict: true,
-		allowPositionals: false,
-		options: {
-			map: { type: 'string' },
-			players: { type: 'string' },
-			bots: { type: 'string' },
-			seed: { type: 'string' },
-			save: { type: 'string' },
-			run: { type: 'string' },
-			verbose: { type: 'boolean', default: false },
-			help: { type: 'boolean', short: 'h', default: false },
-		},
-	});
+	try {
+		return parseArgs({
+			args: process.argv.slice(2),
+			strict: true,
+			allowPositionals: false,
+			options: {
+				map: { type: 'string' },
+				players: { type: 'string' },
+				bots: { type: 'string' },
+				seed: { type: 'string' },
+				save: { type: 'string' },
+				run: { type: 'string' },
+				verbose: { type: 'boolean', default: false },
+				help: { type: 'boolean', short: 'h', default: false },
+			},
+		});
+	} catch (error) {
+		fail((error as Error).message);
+	}
 }
-try {
-	parsed = parse();
-} catch (error) {
-	fail((error as Error).message);
-}
-const { values } = parsed;
+const { values } = parse();
 if (values.help) {
 	console.log(USAGE);
 	process.exit(0);

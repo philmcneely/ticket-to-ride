@@ -1,10 +1,5 @@
 import board from '../../../../rules/map-india/map.json';
-import { defineGameMap } from './define';
-import type { DestinationTicket } from './types';
-
-function ticket(cityA: string, cityB: string, points: number): DestinationTicket {
-	return { id: `${cityA}-${cityB}`, cityA, cityB, points };
-}
+import { defineGameMap, ticket } from './define';
 
 export const india = defineGameMap(board, {
 	id: 'india',

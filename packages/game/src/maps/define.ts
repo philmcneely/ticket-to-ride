@@ -1,7 +1,16 @@
 import { mechanicRegistry } from '../mechanics/registry';
 import type { Mechanic } from '../mechanics/types';
 import { createRouteGraph } from '../route-graph';
-import type { City, GameMap, GameMapSpec, MapConnection, MapRules, Route, TrainColor } from './types';
+import type {
+	City,
+	DestinationTicket,
+	GameMap,
+	GameMapSpec,
+	MapConnection,
+	MapRules,
+	Route,
+	TrainColor,
+} from './types';
 import { parseMapDefinition } from './validate';
 
 export const DEFAULT_RULES: MapRules = {
@@ -16,6 +25,10 @@ export const DEFAULT_RULES: MapRules = {
 	finalRoundTrains: 2,
 	mechanics: {},
 };
+
+export function ticket(cityA: string, cityB: string, points: number, long = false): DestinationTicket {
+	return { id: `${cityA}-${cityB}`, cityA, cityB, points, ...(long ? { long } : {}) };
+}
 
 /*
  * Throws at import time so a broken map never reaches a running game. Mechanics resolve on first use instead:

@@ -207,11 +207,7 @@ function parseRaw(state: GameState, playerId: PlayerId, json: string): ParseResu
 	} catch (error) {
 		return fail(`raw needs a JSON command: ${(error as Error).message}`);
 	}
-	try {
-		return { ok: true, command: validateCommand(state.mapId, playerId, raw) };
-	} catch (error) {
-		return fail((error as Error).message);
-	}
+	return finish(state, playerId, raw as Record<string, unknown>);
 }
 
 /**

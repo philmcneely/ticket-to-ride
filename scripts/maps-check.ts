@@ -128,7 +128,7 @@ for (const mapId of ids.length ? ids : GAME_MAPS.map(map => map.id)) {
 	const issues = layoutIssues(boardLayout(mapId));
 	check(issues.length === 0, `layout (${issues.length} issues; run bun run maps:layout ${mapId})`);
 	const unreachable = map.tickets.filter(
-		ticket => !map.vertices(ticket.cityA).some(a => map.vertices(ticket.cityB).some(b => reachable(a, b))),
+		ticket => !findRoutePath(map.graph, map.vertices(ticket.cityA), map.vertices(ticket.cityB), () => 0),
 	);
 	check(
 		unreachable.length === 0,
@@ -222,22 +222,6 @@ for (const mapId of ids.length ? ids : GAME_MAPS.map(map => map.id)) {
 					? `; bonus points per game: ${[...bonuses].map(([id, points]) => `${id} ${(points / games).toFixed(1)}`).join(', ')}`
 					: ''),
 		);
-	}
-
-	function reachable(from: string, to: string) {
-		const seen = new Set([from]);
-		const queue = [from];
-		while (queue.length) {
-			const vertex = queue.pop()!;
-			if (vertex === to) return true;
-			for (const step of map.graph.get(vertex) ?? []) {
-				if (!seen.has(step.city)) {
-					seen.add(step.city);
-					queue.push(step.city);
-				}
-			}
-		}
-		return false;
 	}
 }
 
