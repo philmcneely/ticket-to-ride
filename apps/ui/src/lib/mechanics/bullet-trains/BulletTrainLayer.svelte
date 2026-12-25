@@ -9,10 +9,11 @@
 
 	function marker(route: Route, index: number) {
 		const t = layout.routeMarkerT(route, index);
-		const p = layout.routePoint(route, t);
-		const a = layout.routePoint(route, Math.max(0, t - 0.002));
-		const b = layout.routePoint(route, Math.min(1, t + 0.002));
-		return { ...p, angle: (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI, length: layout.routeMarkerLength(route) };
+		return {
+			...layout.routePoint(route, t),
+			angle: layout.routeHeading(route, t),
+			length: layout.routeMarkerLength(route),
+		};
 	}
 </script>
 

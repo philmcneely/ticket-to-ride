@@ -453,7 +453,6 @@
 		style:height={frameSize ? `${frameSize.height}px` : undefined}
 		data-renderer="svg"
 		data-renderer-ready={Boolean(manifest)}
-		class:motion-paused={!motionEnabled}
 	>
 		<div class="board-viewport" bind:this={viewport}>
 			<div class="board-stage" style:width={`${mapWidth}px`} style:height={`${mapHeight}px`}>
@@ -519,8 +518,7 @@
 								{#each Array(route.length) as _, i}
 									{@const t = routeMarkerT(route, i)}
 									{@const p = point(route, t)}
-									{@const a = point(route, Math.max(0, t - 0.002))}
-									{@const b = point(route, Math.min(1, t + 0.002))}
+									{@const angle = layout.routeHeading(route, t)}
 									<rect
 										data-route-marker={route.id}
 										data-marker-index={i}
@@ -529,7 +527,7 @@
 										width={routeMarkerLength(route)}
 										height={ROUTE_MARKER_WIDTH}
 										rx="0.8"
-										transform={`rotate(${(Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI} ${p.x} ${p.y})`}
+										transform={`rotate(${angle} ${p.x} ${p.y})`}
 										fill={routeOwner ? 'transparent' : routeColors[route.color]}
 										class="marker-anchor"
 										class:fallback-segment={!routeOwner}
@@ -537,7 +535,7 @@
 									{#if !routeOwner && route.color !== 'gray'}
 										<g
 											class="route-color-symbol"
-											transform={`translate(${p.x} ${p.y}) rotate(${(Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI})`}
+											transform={`translate(${p.x} ${p.y}) rotate(${angle})`}
 											aria-hidden="true"
 										>
 											<ColorSymbol color={route.color} x={-3.6} y={-3.6} size={7.2} />
@@ -546,7 +544,7 @@
 									{#if !routeOwner && i < route.locomotives}
 										<g
 											class="route-locomotive-symbol"
-											transform={`translate(${p.x} ${p.y}) rotate(${(Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI}) translate(-4.6 -3.4) scale(0.29)`}
+											transform={`translate(${p.x} ${p.y}) rotate(${angle}) translate(-4.6 -3.4) scale(0.29)`}
 											aria-hidden="true"
 										>
 											<path d="M3 17V8h8v5h3V9h3V4h4v9h4l3 6H3Z" />
@@ -560,8 +558,7 @@
 						{#each completionMarkers as marker (marker.key)}
 							{@const t = routeMarkerT(marker.route, marker.index)}
 							{@const p = point(marker.route, t)}
-							{@const a = point(marker.route, Math.max(0, t - 0.002))}
-							{@const b = point(marker.route, Math.min(1, t + 0.002))}
+							{@const angle = layout.routeHeading(marker.route, t)}
 							<rect
 								data-completion-marker={marker.key}
 								x={p.x - routeMarkerLength(marker.route) / 2}
@@ -569,7 +566,7 @@
 								width={routeMarkerLength(marker.route)}
 								height={ROUTE_MARKER_WIDTH}
 								rx="2"
-								transform={`rotate(${(Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI} ${p.x} ${p.y})`}
+								transform={`rotate(${angle} ${p.x} ${p.y})`}
 							/>
 						{/each}
 					</g>
@@ -804,11 +801,6 @@
 		border: 1px solid #b19a70;
 		border-radius: 5px;
 	}
-	.motion-paused .endpoint-ring,
-	.motion-paused .ticket-trace,
-	.motion-paused .selected .route-aura {
-		animation: none;
-	}
 	.claimed-carriages {
 		pointer-events: none;
 	}
@@ -984,9 +976,6 @@
 	}
 	.city.unpickable {
 		opacity: 0.55;
-	}
-	.motion-paused .pick-ring {
-		animation: none;
 	}
 	.ticket-preview-layer {
 		pointer-events: none;

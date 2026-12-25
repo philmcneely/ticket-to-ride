@@ -144,12 +144,6 @@
 	}
 	.active {
 		transform: translateY(-8px) rotate(-0.3deg);
-		background: linear-gradient(
-			115deg,
-			color-mix(in srgb, var(--player-color) 78%, #342d28),
-			color-mix(in srgb, var(--player-color) 65%, #231e20)
-		);
-		color: #fff3d6;
 		box-shadow:
 			inset 0 0 0 2px #e6c98d,
 			inset 0 0 0 3px #987445,
@@ -261,12 +255,8 @@
 			width: auto;
 			max-width: 178px;
 			height: 99px;
-			gap: 5px;
 			padding: 6px;
-		}
-		.player-plaque {
 			grid-template-columns: 32% minmax(0, 1fr) 14px;
-			gap: 3px;
 		}
 		.name {
 			font-size: 12px;

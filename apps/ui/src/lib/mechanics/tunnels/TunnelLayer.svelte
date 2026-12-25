@@ -9,13 +9,11 @@
 				Array.from({ length: route.length }, (_, index) => {
 					const t = layout.routeMarkerT(route, index);
 					const p = layout.routePoint(route, t);
-					const a = layout.routePoint(route, Math.max(0, t - 0.002));
-					const b = layout.routePoint(route, Math.min(1, t + 0.002));
 					return {
 						key: `${route.id}-${index}`,
 						p,
 						length: layout.routeMarkerLength(route),
-						angle: (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI,
+						angle: layout.routeHeading(route, t),
 					};
 				}),
 			),

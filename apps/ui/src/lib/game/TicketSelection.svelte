@@ -27,7 +27,7 @@
 	const game = useGameMap();
 </script>
 
-<div class="ticket-selection" class:reduced-motion={reduceMotion} aria-label="Choose destination tickets">
+<div class="ticket-selection" aria-label="Choose destination tickets">
 	<div class="offers">
 		{#each tickets as ticket, index (ticket.id)}
 			<button
@@ -170,10 +170,6 @@
 	.keep:disabled {
 		opacity: 0.45;
 		cursor: default;
-	}
-	.reduced-motion .offer,
-	.reduced-motion .keep {
-		transition-duration: 0ms;
 	}
 	@media (prefers-reduced-motion: reduce) {
 		.offer,

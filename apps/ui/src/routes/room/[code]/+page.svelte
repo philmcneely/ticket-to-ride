@@ -950,8 +950,6 @@
 		font-size: 0.6rem;
 		font-weight: 800;
 		text-transform: uppercase;
-	}
-	.ready-badge {
 		background: #f5e8c51c;
 		color: #f4e6c4;
 		border: 1px solid #e4cea55c;

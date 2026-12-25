@@ -8,14 +8,12 @@
 			const length = layout.routeMarkerLength(route);
 			return Array.from({ length: route.length }, (_, index) => {
 				const t = layout.routeMarkerT(route, index);
-				const p = layout.routePoint(route, t),
-					a = layout.routePoint(route, t - 0.002),
-					b = layout.routePoint(route, t + 0.002);
+				const p = layout.routePoint(route, t);
 				return {
 					key: `${route.id}-${index}`,
 					p,
 					length,
-					angle: (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI,
+					angle: layout.routeHeading(route, t),
 					fill: routeColors[route.color],
 					locomotive: index < route.locomotives,
 				};

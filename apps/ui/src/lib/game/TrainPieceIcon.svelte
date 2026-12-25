@@ -30,8 +30,6 @@
 
 <style>
 	svg {
-		width: 28px;
-		height: 23px;
 		overflow: visible;
 		fill: currentColor;
 		stroke: #3c3938;

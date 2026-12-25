@@ -58,9 +58,7 @@ export function carriageFrame(
 ): CarriageFrame {
 	const t = layout.routeMarkerT(route, index);
 	const center = layout.routePoint(route, t);
-	const before = layout.routePoint(route, Math.max(0, t - 0.002));
-	const after = layout.routePoint(route, Math.min(1, t + 0.002));
-	const heading = ((Math.atan2(after.y - before.y, after.x - before.x) * 180) / Math.PI + 360) % 360;
+	const heading = (layout.routeHeading(route, t) + 360) % 360;
 	const frame = Math.round(heading / manifest.headingStep) % manifest.headings;
 	const scale = (layout.routeMarkerLength(route) - 1.2) / manifest.pixelsPerModelUnit;
 	return {

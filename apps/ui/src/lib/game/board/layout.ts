@@ -42,6 +42,8 @@ export interface BoardLayout {
 	routeEnds(route: Route): [Point, Point];
 	routePoint(route: Route, t: number): Point;
 	routeMarkerT(route: Route, index: number): number;
+	// Direction of travel at `t`, in degrees.
+	routeHeading(route: Route, t: number): number;
 	routeMarkerPoint(route: Route, index: number): Point;
 	routeMarkerLength(route: Route): number;
 	routeSvgPath(route: Route): string;
@@ -264,6 +266,11 @@ export function createBoardLayout(map: GameMap, art: BoardArt, bends = art.bends
 		const path = routePath(route);
 		return pointAt(path.points, path.distances, Math.max(0, Math.min(1, t)) * path.length);
 	}
+	function routeHeading(route: Route, t: number) {
+		const before = routePoint(route, t - 0.002);
+		const after = routePoint(route, t + 0.002);
+		return (Math.atan2(after.y - before.y, after.x - before.x) * 180) / Math.PI;
+	}
 	function routeMarkerT(route: Route, index: number) {
 		return (index + 0.5) / route.length;
 	}
@@ -311,6 +318,7 @@ export function createBoardLayout(map: GameMap, art: BoardArt, bends = art.bends
 		routeEnds,
 		routePoint,
 		routeMarkerT,
+		routeHeading,
 		routeMarkerPoint,
 		routeMarkerLength,
 		routeSvgPath,
