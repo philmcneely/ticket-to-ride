@@ -1,6 +1,7 @@
 import {
 	RAILROADS,
 	TRAIN_CARDS,
+	cityName,
 	findRoutePath,
 	formatGameEvent,
 	getGameMap,
@@ -90,10 +91,6 @@ function playerName(view: PlayerView, playerId: PlayerId): string {
 	return view.players.find(player => player.id === playerId)?.name ?? playerId;
 }
 
-function cityName(map: GameMap, cityId: string): string {
-	return map.city(cityId)?.name ?? cityId;
-}
-
 function trainsNeeded(view: PlayerView, map: GameMap, cityA: string, cityB: string): number | null {
 	const viewerId = view.viewerId;
 	const path = findRoutePath(map.graph, map.vertices(cityA), map.vertices(cityB), route => {
@@ -109,8 +106,8 @@ function packetTicket(view: PlayerView, map: GameMap, ticketId: TicketId, done: 
 	if (!ticket) return { id: ticketId, from: '?', to: '?', points: 0, done, trainsNeeded: null };
 	return {
 		id: ticketId,
-		from: cityName(map, ticket.cityA),
-		to: cityName(map, ticket.cityB),
+		from: cityName(view, ticket.cityA),
+		to: cityName(view, ticket.cityB),
 		points: ticket.points,
 		done,
 		trainsNeeded: done ? null : trainsNeeded(view, map, ticket.cityA, ticket.cityB),
@@ -280,12 +277,13 @@ function range(values: readonly number[]): string {
  * folds them: one line per claimable route (its colors with their locomotive counts) and one summary per mechanic
  * move. The JSON packet keeps every expression.
  */
-function compactCommands(map: GameMap, commands: readonly PacketCommand[]): string[] {
+function compactCommands(packet: StatePacket): string[] {
+	const map = getGameMap(packet.mapId);
 	const simple: string[] = [];
 	const claims = new Map<string, { routeId: string; flags: string; colors: Map<string, number[]> }>();
 	const keeps: string[] = [];
 	const mechanic = new Map<string, string[]>();
-	for (const command of commands) {
+	for (const command of packet.commands) {
 		if (command.category === 'claim') {
 			const [, routeId, color, locomotives, ...flags] = command.expr.split(' ');
 			const key = `${routeId} ${flags.join(' ')}`;
@@ -314,7 +312,7 @@ function compactCommands(map: GameMap, commands: readonly PacketCommand[]): stri
 		const route = map.route(routeId);
 		const payments = [...colors].map(([color, locomotives]) => `${color} ${range(locomotives)}`).join(', ');
 		const about = route
-			? `${cityName(map, route.cityA)}–${cityName(map, route.cityB)} ${route.length}${route.spec.tunnel ? ' tunnel' : ''}`
+			? `${cityName(packet, route.cityA)}–${cityName(packet, route.cityB)} ${route.length}${route.spec.tunnel ? ' tunnel' : ''}`
 			: '';
 		lines.push(`claim ${routeId} <color> <locos>${flags ? ` ${flags}` : ''}  ${payments}  (${about})`);
 	}
@@ -371,7 +369,7 @@ export function formatStatePacket(packet: StatePacket): string {
 	}
 	if (packet.commands.length) {
 		out.push(`Your legal commands (${packet.commands.length}):`);
-		for (const line of compactCommands(getGameMap(packet.mapId), packet.commands)) out.push(`  ${line}`);
+		for (const line of compactCommands(packet)) out.push(`  ${line}`);
 	} else if (packet.yourMove) out.push('No legal commands.');
 	return out.join('\n');
 }
@@ -398,7 +396,7 @@ function routeLine(view: PlayerView, map: GameMap, route: Route): string {
 		route.parallelGroup ? `double` : '',
 		owner ? `owner ${owner}` : '',
 	].filter(Boolean);
-	return `${route.id}  ${cityName(map, route.cityA)}–${cityName(map, route.cityB)}  ${traits.join(', ')}`;
+	return `${route.id}  ${cityName(view, route.cityA)}–${cityName(view, route.cityB)}  ${traits.join(', ')}`;
 }
 
 /**
@@ -415,7 +413,7 @@ export function renderRoutes(view: PlayerView, filter?: string): string {
 		if (needle === 'claimed') return owner !== undefined;
 		if (needle === 'mine') return owner !== undefined && owner === view.viewerId;
 		if (playerIds.has(needle)) return owner === needle;
-		const text = `${route.id} ${cityName(map, route.cityA)} ${cityName(map, route.cityB)}`.toLowerCase();
+		const text = `${route.id} ${cityName(view, route.cityA)} ${cityName(view, route.cityB)}`.toLowerCase();
 		return text.includes(needle);
 	});
 	if (!routes.length) return `No routes match '${filter ?? ''}'.`;
@@ -431,13 +429,13 @@ export function renderBoard(view: PlayerView): string {
 		const trains = owned.reduce((sum, route) => sum + route.length, 0);
 		out.push(`${player.id} ${player.name} (${player.color}): ${owned.length} routes, ${trains} spaces`);
 		for (const route of owned)
-			out.push(`  ${route.id}  ${cityName(map, route.cityA)}–${cityName(map, route.cityB)} (${route.length})`);
+			out.push(`  ${route.id}  ${cityName(view, route.cityA)}–${cityName(view, route.cityB)} (${route.length})`);
 	}
 	const { stations, stocks, 'bullet-trains': bullets } = view.mechanics;
 	if (stations) {
 		const entries = Object.entries(stations.cities);
 		out.push(
-			`Stations: ${entries.length ? entries.map(([cityId, owner]) => `${cityName(map, cityId)} (${owner})`).join(', ') : 'none'}`,
+			`Stations: ${entries.length ? entries.map(([cityId, owner]) => `${cityName(view, cityId)} (${owner})`).join(', ') : 'none'}`,
 		);
 	}
 	if (stocks) {
