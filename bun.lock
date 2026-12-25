@@ -25,13 +25,13 @@
       "dependencies": {
         "@repo/game": "workspace:*",
         "@repo/shared": "workspace:*",
-        "@stefan.inc/game-networking": "^0.4.0",
+        "@stefan.inc/game-networking": "^0.6.1",
       },
     },
     "apps/signal": {
       "name": "@repo/signal",
       "dependencies": {
-        "@stefan.inc/game-networking": "^0.4.0",
+        "@stefan.inc/game-networking": "^0.6.1",
       },
       "devDependencies": {
         "@cloudflare/workers-types": "^5.20261129.1",
@@ -45,8 +45,8 @@
         "@fontsource/barlow-condensed": "^5.3.0",
         "@repo/game": "workspace:*",
         "@repo/shared": "workspace:*",
-        "@stefan.inc/game-networking": "^0.4.0",
-        "@stefan.inc/local-storage": "^0.1.0",
+        "@stefan.inc/game-networking": "^0.6.1",
+        "@stefan.inc/local-storage": "^0.1.1",
         "@sveltejs/adapter-static": "^3.0.9",
         "@sveltejs/kit": "^2.48.4",
         "phosphor-svelte": "^3.1.0",
@@ -369,9 +369,9 @@
 
     "@standard-schema/spec": ["@standard-schema/spec@1.1.0", "", {}, "sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w=="],
 
-    "@stefan.inc/game-networking": ["@stefan.inc/game-networking@0.4.0", "", {}, "sha512-2CEbbyk8xLw+vy7jTtaDjlTNt/8FAJastBkP0upjblfl8k5jPWbtwVWrqACYeYSzpV2X5mREuGjKVla3q6fr2A=="],
+    "@stefan.inc/game-networking": ["@stefan.inc/game-networking@0.6.1", "", {}, "sha512-RkpslQCjGsUvkzrGfjydErglS7cOme3aLtJ1+dJ9hKJPkjRAUFVxad00GRT5v5k7cnOpAsBtnz79mhZE6HqTGg=="],
 
-    "@stefan.inc/local-storage": ["@stefan.inc/local-storage@0.1.0", "", { "peerDependencies": { "react": ">=18.0.0", "svelte": ">=5.7.0" }, "optionalPeers": ["react", "svelte"] }, "sha512-NZbj6torJ+PwbDYjLJY+LmeYadYGu53LFvBgPhmfmvNgdLxNcRDb3rMOhjit97dBdihvC4nVc6K9SoFm23ilaA=="],
+    "@stefan.inc/local-storage": ["@stefan.inc/local-storage@0.1.1", "", { "peerDependencies": { "react": ">=18.0.0", "svelte": ">=5.7.0" }, "optionalPeers": ["react", "svelte"] }, "sha512-GKq+lJ2Fv9Aizu5D1KphBismCNPUPIUdRj9u5o5yR7UlSQs824peCAnJkr/YpXJEcflwTKrhZUctCM1kdGaP0w=="],
 
     "@sveltejs/acorn-typescript": ["@sveltejs/acorn-typescript@1.0.11", "", { "peerDependencies": { "acorn": "^8.9.0" } }, "sha512-LFuZUkjJ9iF7JZye/aG5XM0SFcQ5VyL0oVX4WJ9dc0Va3R3s0OauX1BESVCb+YN/ol8TAfqGDDAQsTG627Y5kw=="],
 
