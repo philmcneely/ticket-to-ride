@@ -30,7 +30,7 @@ Applying the architectural, engine, sync, playtest, and design-language lessons 
    - Pandemic Legacy (Season 0 and Season 2) is a cooperative game where all players share information and trust the host browser; Season 2's `docs/principle-framework.md` explicitly skips state redaction for that reason.
    - Ticket to Ride is **competitive with critical hidden information**: train hands, destination tickets, opening offers, Pennsylvania stock shares, train/destination/terrain deck orders, and the RNG seed. In host-authoritative P2P, the host's browser holds the complete unredacted state (including opponents' secret tickets and hands), breaking secrecy even accidentally via DevTools or local storage.
    - An authoritative server runs `@repo/game` centrally and projects a strict `PlayerView` per authenticated viewer—neither host nor guests ever receive hidden opponent data or deck order.
-2. **Deployment fit (`~/code/home-mac/src/repoConfig.ts`)**:
+2. **Deployment fit (`~/code/home-mac/src/repoConfig.ts`)**: _(Outdated: home-mac was retired on 2026-12-25; don't deploy there.)_
    - Ticket to Ride is not yet registered in `~/code/home-mac`, but the user's home server already hosts hidden-information games (`hanabi`, `phantom-ink`) as single Apple `container` apps (`bunWorkspaceServer` / `nodeClientServer`) with SQLite mounted at `/data/<app>.sqlite`.
    - Keeping a single Bun server serving both `/api/*` and the static SvelteKit SPA (`apps/ui/build`) matches `phantom-ink` (`bunWorkspaceServer`) with zero extra infrastructure—no Cloudflare Workers account, no Wrangler signaling Durable Object, and no STUN/TURN NAT traversal failure modes on corporate or mobile networks.
 3. **Persistence, reloads, and idempotency**:
